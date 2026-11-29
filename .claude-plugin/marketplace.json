@@ -1,15 +1,14 @@
 {
-  "name": "mattpocock",
+  "name": "ben",
   "owner": {
-    "name": "Matt Pocock",
-    "url": "https://www.aihero.dev"
+    "name": "Ben Anderson"
   },
-  "description": "Matt Pocock's skills for real engineering, as an installable Claude Code plugin.",
+  "description": "Ben's personal skills marketplace.",
   "plugins": [
     {
-      "name": "mattpocock-skills",
+      "name": "ben-skills",
       "source": "./",
-      "description": "Matt Pocock's agent skills for real engineering (grilling, spec/ticket flows, TDD, code review, domain modelling and more).",
+      "description": "Ben's fork of Matt Pocock's agent skills, plus personal additions.",
       "category": "engineering",
       "keywords": [
         "engineering",
