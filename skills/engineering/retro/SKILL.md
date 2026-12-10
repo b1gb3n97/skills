@@ -4,7 +4,7 @@ description: "Conduct a retrospective on a coding session."
 disable-model-invocation: true
 ---
 
-The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
+The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment**, and to the `ben-skills` skills and agents that ran the session, to improve future runs.
 
 ## Steps
 
@@ -21,8 +21,11 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 - **Tool economy**: did the agent make expensive tool calls that could be streamlined? Is there any custom tooling (CLI's, MCP's) that is particularly token-inefficient? _Use when_ the agent made an expensive tool call.
 - **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
 - **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
+- **Skills and agents**: did a `ben-skills` skill or agent the session used steer the agent wrong? Look for a missing step, a wrong or stale instruction, a step the agent rushed or skipped, or a gap it filled by improvising. Name the `SKILL.md` or agent file to change. _Use when_ the session invoked a `ben-skills` skill or dispatched a `ben-skills:` agent.
 
 4. Present these candidates to the user, in order of severity.
+
+5. Offer to apply the **Skills and agents** candidates. If the user accepts, work in the plugin's local repo at `C:\Users\benjamin.anderson\source\repos\skills`: read its `CLAUDE.md`, branch `ben/<topic>` from `main`, make the edits, commit, push, and open a GitHub PR. The user merges it.
 
 ## Reference
 
