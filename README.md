@@ -59,7 +59,7 @@ Skills I use daily for code work.
 - **[tdd](./skills/engineering/tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model: challenge terms against the glossary, stress-test with edge-case scenarios, and update `GLOSSARY.md` and ADRs inline.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
-- **[code-review](./skills/engineering/code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
+- **[code-review](./skills/engineering/code-review/SKILL.md)**: Review the diff since a fixed point against the repo's documented coding standards, its existing patterns, and a Fowler smell baseline, run by the `code-reviewer` subagent.
 - **[pr](./skills/engineering/pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).
 - **[wizard](./skills/engineering/wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
 
@@ -79,6 +79,15 @@ General workflow tools, not code-specific.
 
 - **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
+
+### Agents
+
+Subagents the skills dispatch, shipped in the plugin under [`agents/`](./agents/) and named `ben-skills:<name>`.
+
+- **[Explore](./agents/Explore.md)**: Fan-out search across code and library docs, reporting the conclusion and saving notes when given a notes path. haiku, high effort. Set `CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS=1` so Claude reaches for this in place of the built-in Explore.
+- **[implementer](./agents/implementer.md)**: Implements one ticket, review-fix list, merge, or bug fix from a brief. sonnet, high effort.
+- **[implementer-complex](./agents/implementer-complex.md)**: The same, for tickets marked `**Complexity:** complex`. opus, medium effort.
+- **[code-reviewer](./agents/code-reviewer.md)**: Reviews a diff against documented standards, existing patterns, and a Fowler smell baseline. sonnet, medium effort.
 
 ### Personal
 
