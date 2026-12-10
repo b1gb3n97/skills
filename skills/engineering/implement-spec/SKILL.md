@@ -20,7 +20,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 - **Exploration subagent**: `ben-skills:Explore`.
 - **Implementer subagent**: picked per ticket by its `**Complexity:**` field. `complex` gets `ben-skills:implementer-complex`; `standard` or a missing field gets `ben-skills:implementer`. Run implementers in the background for maximum concurrency.
-- **Merger**, **debugging**, and **review-fix subagents**: `ben-skills:implementer`.
+- **Debugging** and **review-fix subagents**: `ben-skills:implementer`.
 
 ## Steps
 
@@ -28,14 +28,14 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets: relevant codebase files or external documentation. Name a notes directory outside the repo in its brief; it saves its Markdown notes there, where every later subagent can read them. This lets **implementer subagents** focus on implementation rather than exploration.
 
-3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
+3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first landing in step 4 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer's brief points at its ticket, the spec, and the notes directory, and tells it to:
    - confirm its worktree is based on the integration branch before starting, and reset onto it if not;
    - skip TDD, when the user asked for that (e.g. `no-tdd`);
-   - merge the integration branch tip into its own branch before reporting done.
+   - land its work on the integration branch before reporting done: merge the integration branch tip into its own branch, then run `git -C <main worktree> merge --ff-only <ticket branch>` (the brief gives the main worktree path, where the integration branch is checked out). If the fast-forward is refused, merge the tip again and retry, up to 3 attempts, re-running tests only when the merge brought in changes. Report failure after the third refusal.
 
-5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**. Its brief tells it, once the merge lands, to remove the ticket's worktree (`git worktree remove`) and delete the ticket branch with `git branch -d`, which refuses a branch the integration branch doesn't fully contain.
+5. When an **implementer subagent** reports its work landed, remove the ticket's worktree (`git worktree remove`) and delete the ticket branch with `git branch -d`, which refuses a branch the integration branch doesn't fully contain.
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets.
 
