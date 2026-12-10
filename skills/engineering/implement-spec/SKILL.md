@@ -35,7 +35,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - skip TDD, when the user asked for that (e.g. `no-tdd`);
    - merge the integration branch tip into its own branch before reporting done.
 
-5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
+5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**. Its brief tells it, once the merge lands, to remove the ticket's worktree (`git worktree remove`) and delete the ticket branch with `git branch -d`, which refuses a branch the integration branch doesn't fully contain.
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets.
 
@@ -43,4 +43,4 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 8. If a draft PR exists, rewrite its body (keeping the closing references), comment the code review's report on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
 
-9. Clean up all **implementer subagent** worktrees.
+9. Remove every implementer worktree and ticket branch still left (from abandoned or failed tickets) the same way as step 5. Report any branch `git branch -d` refuses: it holds unmerged work.
