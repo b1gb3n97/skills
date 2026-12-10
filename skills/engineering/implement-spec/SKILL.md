@@ -14,13 +14,13 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 Delegate all hands-on work, including debugging, to subagents.
 
-Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
+Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Point at information rather than restating it.
 
 ## Subagents
 
-- **Exploration**: `ben-skills:Explore`.
-- **Implementer**: picked per ticket by its `**Complexity:**` field. `complex` gets `ben-skills:implementer-complex`; `standard` or a missing field gets `ben-skills:implementer`. Run implementers in the background for maximum concurrency.
-- **Merger**, **debugging**, and **review-fix**: `ben-skills:implementer`.
+- **Exploration subagent**: `ben-skills:Explore`.
+- **Implementer subagent**: picked per ticket by its `**Complexity:**` field. `complex` gets `ben-skills:implementer-complex`; `standard` or a missing field gets `ben-skills:implementer`. Run implementers in the background for maximum concurrency.
+- **Merger**, **debugging**, and **review-fix subagents**: `ben-skills:implementer`.
 
 ## Steps
 
@@ -37,7 +37,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
 
-6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
+6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets.
 
 7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **review-fix subagent**.
 

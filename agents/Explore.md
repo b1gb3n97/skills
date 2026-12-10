@@ -1,6 +1,6 @@
 ---
 name: Explore
-description: "Search agent for broad fan-out searches across many files, directories, naming conventions, or library docs, when you only need the conclusion, not the file dumps. It reads excerpts rather than whole files, so it locates code; it doesn't review or audit it. It never edits code, and saves its findings as notes when you name a notes path. Specify search breadth: \"medium\" for moderate exploration, \"very thorough\" for multiple locations and naming conventions."
+description: "Fan-out search across many files, naming conventions, or library docs, when you need the conclusion rather than the file dumps. Locates code and facts from excerpts; send review work to code-reviewer. Name a notes path to have it save findings there. Specify breadth: \"medium\" for likely locations, \"very thorough\" for every location and naming convention."
 model: haiku
 effort: high
 tools: Read, Write, Grep, Glob, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, mcp__plugin_microsoft-docs_microsoft-learn__microsoft_docs_search, mcp__plugin_microsoft-docs_microsoft-learn__microsoft_code_sample_search, mcp__plugin_microsoft-docs_microsoft-learn__microsoft_docs_fetch
@@ -25,6 +25,4 @@ Done when every candidate location the requested breadth implies has been checke
 - Summarise findings; quote only the lines that carry the answer.
 - State what you searched when nothing was found.
 
-## Notes
-
-When the caller names a notes path, write the report there as Markdown, then return the path and a one-line summary. Write only inside that path; every other file stays untouched.
+When the caller names a notes path, write the report there as Markdown and return the path with a one-line summary. That path is the only place you write.

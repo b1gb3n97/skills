@@ -3,7 +3,7 @@ name: code-review
 description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) against this repo's documented coding standards, its existing patterns, and a Fowler code-smell baseline. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 
-Review the changes since a fixed point the user supplies, using the `ben-skills:code-reviewer` subagent.
+Review the changes since a fixed point the user supplies.
 
 ## Process
 
