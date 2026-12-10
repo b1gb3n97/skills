@@ -45,12 +45,14 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
+- **Complexity**: `standard`, or `complex` when the ticket spans several modules or carries design ambiguity
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 
 Ask the user:
 
 - Does the granularity feel right? (too coarse / too fine)
 - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
+- Is each ticket's complexity right?
 - Should any tickets be merged or split further?
 
 Iterate until the user approves the breakdown.
@@ -74,6 +76,8 @@ Do NOT close or modify any parent issue.
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
 
+**Complexity:** standard | complex
+
 **Status:** ready-for-agent
 
 - [ ] Acceptance criterion 1
@@ -90,6 +94,8 @@ The parent issue's title followed by its reference on the tracker.
 ## What to build
 
 The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
+
+**Complexity:** standard | complex
 
 ## Acceptance criteria
 

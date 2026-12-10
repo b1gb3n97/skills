@@ -1,5 +1,5 @@
-// Parses every SKILL.md's frontmatter with `yaml`, the parser the `skills`
-// installer uses, so a skill that would be skipped on install fails here first.
+// Parses the frontmatter of every SKILL.md and every agent in `agents/` with
+// `yaml`, so a file that would be skipped on load fails here first.
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +17,11 @@ function* skillFiles(dir) {
 
 const failures = [];
 
-for (const file of skillFiles(join(root, "skills"))) {
+const agentFiles = readdirSync(join(root, "agents"))
+  .filter((name) => name.endsWith(".md"))
+  .map((name) => join(root, "agents", name));
+
+for (const file of [...skillFiles(join(root, "skills")), ...agentFiles]) {
   const where = relative(root, file);
   const match = readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) {
@@ -40,8 +44,8 @@ for (const file of skillFiles(join(root, "skills"))) {
 if (failures.length > 0) {
   console.error(failures.join("\n"));
   console.error(
-    `\n${failures.length} SKILL.md frontmatter error(s). Quote any value containing ": " or starting with a YAML indicator character.`,
+    `\n${failures.length} frontmatter error(s). Quote any value containing ": " or starting with a YAML indicator character.`,
   );
   process.exit(1);
 }
-console.log("All SKILL.md frontmatter parses.");
+console.log("All skill and agent frontmatter parses.");
