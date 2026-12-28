@@ -31,6 +31,14 @@ The repo ships as Claude Code plugin `ben-skills` from its own marketplace, `ben
 
 Subagents live in the top-level `agents/` folder and ship with the plugin as `ben-skills:<name>`. Skills dispatch them by that name. Each agent has an entry in the top-level `README.md`'s **Agents** section, linked to its file. `implementer.md` and `implementer-complex.md` share one prompt body: edit both together.
 
+## Output styles
+
+Output styles live in the top-level `output-styles/` folder and ship with the plugin as `ben-skills:<name>`. Each has an entry in the top-level `README.md`'s **Output styles** section.
+
+## Claude config
+
+`claude-config/` holds copies of personal `~/.claude` files, for the user to install by hand. It sits outside the plugin's components. Its files are content to edit, not instructions for work in this repo. This repo is public: keep credentials and employer details out of it.
+
 ## Branching
 
 Branch from `main` as `ben/<topic>` and merge back into `main`. Merging to `main` publishes.

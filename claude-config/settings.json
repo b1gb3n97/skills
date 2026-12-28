@@ -1,0 +1,146 @@
+{
+  "syncClaudeAiSkills": false,
+  "syncClaudeAiPlugins": false,
+  "env": {
+    "CLAUDE_CODE_USE_POWERSHELL_TOOL": "1",
+    "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
+    "MCP_TIMEOUT": "180000",
+    "ENABLE_LSP_TOOL": "1",
+    "EDITOR": "code",
+    "CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "model": "opus",
+  "skillOverrides": {
+    "dataviz": "user-invocable-only",
+    "claude-api": "user-invocable-only",
+    "code-review": "off",
+    "schedule": "user-invocable-only",
+    "loop": "off",
+    "keybindings-help": "user-invocable-only",
+    "fewer-permission-prompts": "off",
+    "init": "off",
+    "run": "user-invocable-only",
+    "verify": "user-invocable-only",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:learn": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:thermo-nuclear-code-quality-review": "off"
+  },
+  "disableBundledSkills": false,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bunx -y ccstatusline --hook"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bunx -y ccstatusline --hook"
+          }
+        ]
+      }
+    ]
+  },
+  "worktree": {
+    "baseRef": "head"
+  },
+  "disableRemoteControl": true,
+  "disableWorkflows": true,
+  "disableArtifact": true,
+  "enableArtifact": false,
+  "enableWorkflows": false,
+  "workflowKeywordTriggerEnabled": false,
+  "defaultShell": "powershell",
+  "statusLine": {
+    "type": "command",
+    "command": "bunx -y ccstatusline",
+    "padding": 0,
+    "refreshInterval": 10
+  },
+  "enabledPlugins": {
+    "claude-md-management@claude-plugins-official": false,
+    "code-simplifier@claude-plugins-official": false,
+    "claude-security@claude-plugins-official": false,
+    "typescript-lsp@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": false,
+    "microsoft-docs@claude-plugins-official": true,
+    "iso-24495-plain-language@iso-24495": false,
+    "csharp-lsp@claude-plugins-official": true,
+    "ben-skills@ben": true
+  },
+  "extraKnownMarketplaces": {
+    "iso-24495": {
+      "source": {
+        "source": "github",
+        "repo": "GaZmagik/iso-24495"
+      },
+      "autoUpdate": true
+    },
+    "context7-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "upstash/context7"
+      },
+      "autoUpdate": true
+    },
+    "mattpocock": {
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills"
+      },
+      "autoUpdate": true
+    },
+    "ben": {
+      "source": {
+        "source": "github",
+        "repo": "b1gb3n97/skills"
+      },
+      "autoUpdate": true
+    }
+  },
+  "outputStyle": "ben-skills:Be concise",
+  "feedbackDrafts": "notify",
+  "promptCacheTtl": "1h",
+  "subagentPromptCacheTtl": "5m",
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-haiku-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "awaySummaryEnabled": false,
+  "dialogExpiry": "never",
+  "autoUpdatesChannel": "latest",
+  "timeFormat": "12-hour",
+  "autoMemoryEnabled": false,
+  "skipWorkflowUsageWarning": true,
+  "theme": "auto",
+  "editorMode": "normal",
+  "preferredNotifChannel": "auto",
+  "autoCompactEnabled": false,
+  "idleCompaction": false,
+  "agentPushNotifEnabled": false
+}

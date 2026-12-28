@@ -1,0 +1,144 @@
+{
+  "version": 4,
+  "lines": [
+    [
+      {
+        "id": "1",
+        "type": "model",
+        "color": "brightRed",
+        "rawValue": true
+      },
+      {
+        "id": "527d907f-ab7c-4007-ac07-1f015949a815",
+        "type": "separator",
+        "character": "|"
+      },
+      {
+        "id": "90e39e78-3c94-484a-88e3-ffbd3998579f",
+        "type": "thinking-effort",
+        "color": "brightRed",
+        "rawValue": true
+      },
+      {
+        "id": "2",
+        "type": "separator"
+      },
+      {
+        "id": "82574f7d-6729-4b40-90e5-4d36f2a83144",
+        "type": "context-bar",
+        "color": "brightRed",
+        "rawValue": true,
+        "metadata": {
+          "display": "progress-short"
+        }
+      },
+      {
+        "id": "e46b88ee-dc77-4192-9ee2-e4619f2f6c04",
+        "type": "separator"
+      },
+      {
+        "id": "6d9f9fa8-fed6-40e5-aa29-17c9dab4189f",
+        "type": "cache-timer",
+        "color": "brightRed"
+      },
+      {
+        "id": "192ea57c-b00c-42e8-a235-597dd18f74c4",
+        "type": "separator"
+      },
+      {
+        "id": "67bc5006-1fc6-41f6-b985-484f9c8004e4",
+        "type": "skills",
+        "color": "yellow"
+      }
+    ],
+    [
+      {
+        "id": "5c1fd785-f14b-4437-bae0-7ba0d64e4606",
+        "type": "git-changes",
+        "color": ""
+      },
+      {
+        "id": "418309a4-2a92-4053-af5c-ca6de1e44a7f",
+        "type": "separator"
+      },
+      {
+        "id": "619f7e4c-e5b3-4c8c-87f3-932c3523c4ea",
+        "type": "git-branch",
+        "color": "cyan"
+      },
+      {
+        "id": "3f778082-2dde-4870-a7f4-7187fcc014a9",
+        "type": "separator"
+      },
+      {
+        "id": "c1682bdc-0c50-48b0-a23d-afdb9bdc72e5",
+        "type": "free-memory",
+        "color": "cyan"
+      },
+      {
+        "id": "5eae278d-e968-4b1c-9bcc-57cbeec7ea27",
+        "type": "separator"
+      },
+      {
+        "id": "63d36582-5fb6-4e3d-9978-c285ae41c71d",
+        "type": "output-style"
+      }
+    ],
+    [
+      {
+        "id": "3dc2eb7d-d5df-4bf3-8d7c-708fa0d43b11",
+        "type": "tokens-total",
+        "color": "green"
+      },
+      {
+        "id": "9da26d0e-559e-4043-81f0-17fba3419032",
+        "type": "separator",
+        "character": "|"
+      },
+      {
+        "id": "4dc094ef-3f1d-4a8e-a790-399f6b83d518",
+        "type": "session-cost",
+        "color": "green"
+      },
+      {
+        "id": "d634ad5c-ed8c-4f48-bb02-3027c63d2fe3",
+        "type": "separator",
+        "character": "|"
+      },
+      {
+        "id": "9f23bc6c-06de-4a4e-9847-f92d74554179",
+        "type": "extra-usage-utilization",
+        "color": "green",
+        "metadata": {
+          "display": "progress-short"
+        }
+      }
+    ]
+  ],
+  "colorLevel": 2,
+  "defaultPaddingSide": "both",
+  "inheritSeparatorColors": false,
+  "globalBold": false,
+  "gitCacheTtlSeconds": 5,
+  "terminalWidthCacheTtlSeconds": 5,
+  "customCommandCacheTtlSeconds": 0,
+  "minimalistMode": false,
+  "powerline": {
+    "enabled": false,
+    "separators": [
+      ""
+    ],
+    "separatorInvertBackground": [
+      false
+    ],
+    "startCaps": [],
+    "endCaps": [],
+    "autoAlign": false,
+    "continueThemeAcrossLines": false
+  },
+  "installation": {
+    "method": "auto-update",
+    "packageManager": "bun"
+  },
+  "exportedBy": "2.2.34"
+}
