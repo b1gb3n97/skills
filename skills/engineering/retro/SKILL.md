@@ -25,7 +25,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 4. Present these candidates to the user, in order of severity.
 
-5. Offer to apply the **Skills and agents** candidates. If the user accepts, work in the plugin's local repo at `C:\Users\benjamin.anderson\source\repos\skills`: read its `CLAUDE.md`, branch `ben/<topic>` from `main`, make the edits, commit, push, and open a GitHub PR. The user merges it.
+5. Offer to apply the **Skills and agents** candidates. If the user accepts, work in the user's local clone of `b1gb3n97/skills` (ask for its path if you can't find it): read its `CLAUDE.md`, branch `ben/<topic>` from `main`, make the edits, commit, push, and open a GitHub PR. The user merges it.
 
 ## Reference
 

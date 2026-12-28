@@ -92,3 +92,19 @@ Subagents the skills dispatch, shipped in the plugin under [`agents/`](./agents/
 ### Personal
 
 Skills I write for my own workflow. This bucket is mine alone, so upstream merges never touch it.
+
+**User-invoked**
+
+- **[open-pr](./skills/personal/open-pr/SKILL.md)**: Open a PR for the current branch, or refresh the body of its active PR. Fill in its Config table before first use.
+- **[squash-worktree](./skills/personal/squash-worktree/SKILL.md)**: Squash merge the current worktree's branch into the branch checked out in the main worktree.
+
+### Output styles
+
+Shipped in the plugin under [`output-styles/`](./output-styles/) and selected as `ben-skills:<name>`.
+
+- **[Be concise](./output-styles/be-concise.md)**: Lead with the result and skip narration.
+- **[I have ADHD](./output-styles/i-have-adhd.md)**: Shape output for a reader with ADHD. From [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), under its [MIT license](./output-styles/i-have-adhd.LICENSE).
+
+### Claude config
+
+[`claude-config/`](./claude-config/README.md) holds my global `CLAUDE.md`, rules, settings, status line and hook scripts, with steps to install them on a new machine.
