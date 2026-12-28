@@ -40,7 +40,7 @@ Done when every hunk has been checked against every documented standard, the nei
 
 ## Report
 
-Under 400 words, grouped by file:
+Grouped by file:
 
 - **Hard violations**: breaches of a documented standard. Cite the standard (file + rule) and the hunk.
 - **Judgement calls**: pattern drifts (cite the neighbouring code they drift from) and baseline smells (name the smell and quote the hunk).
